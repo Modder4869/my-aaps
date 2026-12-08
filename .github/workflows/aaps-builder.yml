@@ -74,9 +74,6 @@ jobs:
           PRIVATE=$(echo "$REPO_JSON" | jq -r .private)
           echo "private=$PRIVATE" >> "$GITHUB_OUTPUT"
           [ "$IS_TEMPLATE" = true ] && stop "This is the AAPS Builder template. Create your own private copy with the setup page: $SETUP_PAGE"
-          if [ "$PRIVATE" != true ] && [ "$HAS_GDRIVE" != true ]; then
-            stop "This repository is PUBLIC, anyone could download your APK. Make it private: Settings -> General -> Danger Zone -> Change visibility -> Private"
-          fi
           [ "$HAS_KEYSTORE" = true ] || stop "Secret KEYSTORE_SET is missing. Create it with the AAPS Builder setup page ($SETUP_PAGE) and add it under Settings -> Secrets and variables -> Actions."
 
           VERSION="$IN_VERSION"
